@@ -1,2 +1,25 @@
-# Projeto-Integrador---SENAC-2026
-Projeto Integrador do curso de Análise e Desenvolvimento de Sistemas do Senac. Desenvolvimento de um sistema de gerenciamento de clientes e contatos utilizando a linguagem Java, com operações de cadastro, consulta, alteração, exclusão e geração de relatórios. O projeto tem como objetivo aplicar os conceitos de programação e trabalho em equipe.
+# Gustavo — Listagens e plano de testes
+
+Parte responsável pela apresentação dos clientes e pela listagem dos contatos de um cliente específico.
+
+## Funções
+
+| Função | Responsabilidade |
+|---|---|
+| `limparLinha` | Preenche as posições de uma linha com texto vazio |
+| `cabecalhoClientes` | Exibe os títulos das colunas da tabela de clientes |
+| `linhaCliente` | Exibe os oito campos de um cliente |
+| `listarClientesTabela` | Apresenta todos os clientes cadastrados em tabela |
+| `listarContatosPorCliente` | Filtra e apresenta os contatos vinculados ao cliente escolhido |
+
+## Integração
+
+A tabela de clientes apresenta código, nome, CPF/CNPJ, nascimento, sexo, cidade, estado e status.
+
+A listagem de contatos por cliente utiliza as funções de busca, comparação de códigos e formatação disponíveis no `Main`.
+
+As funções informam quando a matriz está vazia, o cliente não existe ou o cliente escolhido está sem contatos.
+
+## Responsabilidade adicional
+
+Preparação e execução do plano de testes, com registro dos passos, resultados esperados e resultados obtidos.
