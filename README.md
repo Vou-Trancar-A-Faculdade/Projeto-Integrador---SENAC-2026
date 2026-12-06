@@ -22,6 +22,7 @@ A relação entre clientes e contatos é de **um para muitos (1:N)**. Cada clien
 - **Relatórios gerenciais** com totais, média de contatos por cliente e quantidade de clientes sem contato.
 - **Tabelas com colunas alinhadas** para apresentação dos registros.
 - **Matrizes dinâmicas**, recriadas com uma linha a mais nas inclusões ou uma linha a menos nas exclusões.
+- **Carga de dados de teste por CSV**, com conferência das colunas e dos vínculos entre clientes e contatos.
 
 ## 🚀 Como compilar e executar
 
@@ -35,14 +36,14 @@ A relação entre clientes e contatos é de **um para muitos (1:N)**. Cada clien
 1. Clone o repositório ou baixe os arquivos do projeto.
 
    ```bash
-   git clone URL_DO_REPOSITORIO
-   cd PASTA_DO_PROJETO
+   git clone https://github.com/Vou-Trancar-A-Faculdade/Projeto-Integrador---SENAC-2026.git
+   cd Projeto-Integrador---SENAC-2026
    ```
 
 2. Na pasta que contém o arquivo `Main.java`, compile o programa.
 
    ```bash
-   javac Main.java
+   javac -encoding UTF-8 Main.java
    ```
 
 3. Execute o sistema.
@@ -50,6 +51,18 @@ A relação entre clientes e contatos é de **um para muitos (1:N)**. Cada clien
    ```bash
    java Main
    ```
+
+4. Para carregar a base fornecida, escolha **4 - Carregar dados de teste (CSV)** no menu principal.
+
+### Dados de teste (CSV)
+
+Mantenha `Main.java`, [clientes.csv](clientes.csv) e [contatos.csv](contatos.csv) na mesma pasta. Execute `java Main` a partir dessa pasta, pois o programa procura os CSVs na pasta de trabalho da execução.
+
+- `clientes.csv`: 20 clientes, com 8 colunas por registro.
+- `contatos.csv`: 30 contatos, com 5 colunas por registro.
+- Os arquivos usam UTF-8, vírgula como separador e uma linha de cabeçalho, ignorada na carga.
+
+A opção 4 substitui os dados da sessão pelos registros dos CSVs. Cadastros, alterações e exclusões acontecem nas matrizes em memória e não modificam os arquivos. Se a carga falhar, os dados que já estavam na sessão são mantidos.
 
 ## 🧭 Menus do sistema
 
@@ -59,6 +72,7 @@ A relação entre clientes e contatos é de **um para muitos (1:N)**. Cada clien
 1 - Gerenciar clientes
 2 - Gerenciar contatos
 3 - Relatórios
+4 - Carregar dados de teste (CSV)
 0 - Sair
 ```
 
@@ -165,6 +179,7 @@ Cada linha representa um registro, e cada coluna armazena uma informação desse
 | `copiarLinha(String[] origem, String[] destino)` | Copia os valores de um vetor para outro |
 | `limparLinha(String[] linha)` | Preenche as posições de uma linha com texto vazio |
 | `removerLinha(String[][] m, int indice)` | Cria uma matriz com uma linha a menos, omitindo o registro removido |
+| `carregarCSV(String arquivo, int colunas)` | Lê um CSV em UTF-8, ignora o cabeçalho e valida o número de campos antes de retornar a matriz |
 | `cabecalhoClientes()` | Imprime o cabeçalho da tabela de clientes |
 | `linhaCliente(String[] cliente)` | Imprime os dados de um cliente em uma linha da tabela |
 | `cabecalhoContatos()` | Imprime o cabeçalho da tabela de contatos com o nome do cliente |
