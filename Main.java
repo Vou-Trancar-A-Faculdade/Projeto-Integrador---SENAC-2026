@@ -1,10 +1,15 @@
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.Scanner;
 
 public class Main {
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        String[][] clientes = new String[0][8];
+        String[][] clientes = new String[0][8]; 
         String[][] contatos = new String[0][5];
         int opcaoPrincipal;
 
@@ -106,6 +111,28 @@ public class Main {
 
                     break;
 
+                case 4:
+                    try {
+                        String[][] clientesCarregados = carregarCSV("clientes.csv", 8);
+                        String[][] contatosCarregados = carregarCSV("contatos.csv", 5);
+
+                        for (int i = 0; i < contatosCarregados.length; i++) {
+                            if (buscarClientePorCodigo(clientesCarregados, contatosCarregados[i][1]) == -1) {
+                                throw new IOException("O contato " + contatosCarregados[i][0]
+                                        + " está vinculado a um cliente inexistente.");
+                            }
+                        }
+
+                        clientes = clientesCarregados;
+                        contatos = contatosCarregados;
+                        System.out.println("Clientes carregados: " + clientes.length);
+                        System.out.println("Contatos carregados: " + contatos.length);
+                    } catch (IOException e) {
+                        System.out.println("Não foi possível carregar os CSVs: " + e.getMessage());
+                        System.out.println("Os dados da sessão foram mantidos.");
+                    }
+                    break;
+
                 case 0:
                     System.out.println("Sistema encerrado.");
                     break;
@@ -117,11 +144,54 @@ public class Main {
         sc.close();
     }
 
+    static String[][] carregarCSV(String arquivo, int colunas) throws IOException {
+        String[][] matriz = new String[0][colunas];
+
+        try (BufferedReader leitor = Files.newBufferedReader(Paths.get(arquivo), StandardCharsets.UTF_8)) {
+            String cabecalho = leitor.readLine();
+            if (cabecalho == null || cabecalho.split(",", -1).length != colunas) {
+                throw new IOException(arquivo + ": cabeçalho inválido. Use " + colunas
+                        + " colunas separadas por vírgula.");
+            }
+
+            String linha;
+            int numeroLinha = 1;
+
+            while ((linha = leitor.readLine()) != null) {
+                numeroLinha++;
+                if (linha.trim().isEmpty()) {
+                    continue;
+                }
+
+                String[] dados = linha.split(",", -1);
+                if (dados.length != colunas) {
+                    throw new IOException(arquivo + ": linha " + numeroLinha
+                            + " deve ter " + colunas + " colunas.");
+                }
+
+                if (colunas == 8) {
+                    matriz = aumentarMatrizClientes(matriz);
+                } else {
+                    matriz = aumentarMatrizContatos(matriz);
+                }
+
+                int ultimaLinha = matriz.length - 1;
+                for (int i = 0; i < colunas; i++) {
+                    matriz[ultimaLinha][i] = dados[i].trim();
+                }
+                matriz[ultimaLinha][colunas - 1] = dados[colunas - 1].trim().toUpperCase();
+            }
+        }
+
+        return matriz;
+    }
+
     static int exibirMenuPrincipal(Scanner sc) {
         System.out.println("\n=== MENU PRINCIPAL ===");
         System.out.println("1 - Gerenciar clientes");
         System.out.println("2 - Gerenciar contatos");
         System.out.println("3 - Relatórios");
+        System.out.println("4 - Carregar dados de teste (CSV)");
         System.out.println("0 - Sair");
         System.out.print("Escolha uma opção: ");
 
